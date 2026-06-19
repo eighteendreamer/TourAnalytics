@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>旅游大数据分析可视化大屏</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>旅游大数据分析与可视化平台</h1>
+    <div class="subtitle">基于 Spark + Hive 数仓 · ADS 层数据</div>
+  </header>
+
+  <!-- KPI 指标卡 -->
+  <section class="kpi-row" id="kpiRow">
+    <div class="kpi-card"><div class="kpi-val" id="kpiVisitors">-</div><div class="kpi-label">总客流(人次)</div></div>
+    <div class="kpi-card"><div class="kpi-val" id="kpiConsume">-</div><div class="kpi-label">总消费(元)</div></div>
+    <div class="kpi-card"><div class="kpi-val" id="kpiSat">-</div><div class="kpi-label">平均满意度</div></div>
+    <div class="kpi-card"><div class="kpi-val" id="kpiProv">-</div><div class="kpi-label">覆盖省份</div></div>
+    <div class="kpi-card"><div class="kpi-val" id="kpiYears">-</div><div class="kpi-label">数据年份跨度</div></div>
+  </section>
+
+  <!-- 图表网格 -->
+  <main class="grid">
+    <div class="panel panel-map">
+      <div class="panel-title">各省客流分布</div>
+      <div class="chart" id="chartMap"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">月度客流与消费趋势</div>
+      <div class="chart" id="chartMonth"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">景点类型分布</div>
+      <div class="chart" id="chartSpotType"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">评论情感倾向</div>
+      <div class="chart" id="chartSentiment"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">旅游方式分布</div>
+      <div class="chart" id="chartTravelMode"></div>
+    </div>
+    <div class="panel panel-wide">
+      <div class="panel-title">热门景点 TOP10</div>
+      <div class="chart" id="chartSpotTop"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">年龄段消费与满意度</div>
+      <div class="chart" id="chartAge"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">星期客流分布</div>
+      <div class="chart" id="chartWeekday"></div>
+    </div>
+    <div class="panel">
+      <div class="panel-title">消费分档占比</div>
+      <div class="chart" id="chartConsumeLevel"></div>
+    </div>
+    <div class="panel panel-wide">
+      <div class="panel-title">年度总览趋势</div>
+      <div class="chart" id="chartYear"></div>
+    </div>
+  </main>
+
+  <footer class="footer" id="footer">数据加载中...</footer>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
